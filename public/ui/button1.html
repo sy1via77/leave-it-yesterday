@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Liquid Glass Button</title>
+    <style>
+        /* * ==========================================
+         * PREVIEW BACKGROUND (For demonstration)
+         * Simulates the hand-painted, soft green campus vibe
+         * ==========================================
+         */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: flex-end; /* Places content at the bottom */
+            justify-content: center;
+            padding-bottom: 8vh; /* Distance from the bottom of the screen */
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        /* * ==========================================
+         * LIQUID GLASS COMPONENT STYLES
+         * Copy this section to your stylesheet
+         * ==========================================
+         */
+
+        /* Wrapper handles the continuous idle breathing/floating animation */
+        .scroll-hint-wrapper {
+            animation: gentle-float 5s ease-in-out infinite;
+            will-change: transform;
+            /* Creates a local stacking context */
+            position: relative; 
+            z-index: 10;
+        }
+
+        /* The main button structure */
+        .liquid-glass-btn {
+            position: relative;
+            width: 104px;
+            height: 56px;
+            border-radius: 28px; /* Pill shape */
+            border: none;
+            outline: none;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* Glass Base: semi-transparent with a very faint spring green tint */
+            background: linear-gradient(
+                135deg, 
+                rgba(255, 255, 255, 0.25) 0%, 
+                rgba(255, 255, 255, 0.05) 50%,
+                rgba(180, 225, 195, 0.15) 100%
+            );
+            
+            /* Blur effect */
+            backdrop-filter: blur(14px) saturate(110%);
+            -webkit-backdrop-filter: blur(14px) saturate(110%);
+            
+            /* Edges and Inner Glow */
+            box-shadow: 
+                0 8px 32px 0 rgba(100, 140, 110, 0.12), /* Extremely soft outer drop shadow */
+                inset 0 2px 10px 0 rgba(255, 255, 255, 0.6), /* Top inner glow */
+                inset 0 -2px 10px 0 rgba(255, 255, 255, 0.1); /* Bottom inner bounce light */
+            
+            /* Soft, non-heavy border to define the glass rim */
+            border-top: 1px solid rgba(255, 255, 255, 0.6);
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+            /* Smooth interactions (300-600ms range as requested) */
+            transition: 
+                transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                backdrop-filter 0.5s ease, 
+                background 0.5s ease,
+                box-shadow 0.5s ease;
+        }
+
+        /* Top surface light refraction (gives it the "liquid" gel feel) */
+        .glass-highlight {
+            position: absolute;
+            top: 2px;
+            left: 10%;
+            width: 80%;
+            height: 14px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 14px;
+            opacity: 0.7;
+            pointer-events: none; /* Let clicks pass through to the button */
+        }
+
+        /* Subtle moving light inside the button */
+        .glass-inner-light {
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+            animation: internal-glow-shift 4s ease-in-out infinite alternate;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        /* Hover Interaction */
+        .liquid-glass-btn:hover {
+            transform: scale(1.04);
+            backdrop-filter: blur(18px) saturate(120%);
+            -webkit-backdrop-filter: blur(18px) saturate(120%);
+            /* Slightly brighter background on hover */
+            background: linear-gradient(
+                135deg, 
+                rgba(255, 255, 255, 0.35) 0%, 
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(180, 225, 195, 0.25) 100%
+            );
+            box-shadow: 
+                0 12px 36px 0 rgba(100, 140, 110, 0.18), 
+                inset 0 3px 12px 0 rgba(255, 255, 255, 0.8), 
+                inset 0 -2px 10px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* Click/Active Interaction */
+        .liquid-glass-btn:active {
+            transform: scale(0.96);
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 
+                0 4px 16px 0 rgba(100, 140, 110, 0.08), 
+                inset 0 4px 16px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        /* Minimalist down-arrow icon */
+        .arrow-icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            /* Soft white color, highly opaque but not perfectly solid */
+            stroke: rgba(255, 255, 255, 0.9); 
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            /* Gentle hinting animation */
+            animation: hint-scroll 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            /* Tiny shadow to lift it off the internal glass backwall */
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08)); 
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Keyframe Animations */
+        
+        /* 1. Slow, quiet floating of the entire button */
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* 2. Very minimal arrow movement hinting downward */
+        @keyframes hint-scroll {
+            0%, 100% { transform: translateY(-3px); opacity: 0.6; }
+            50% { transform: translateY(4px); opacity: 1; }
+        }
+
+        /* 3. Shift the internal light softly side to side to simulate light hitting glass */
+        @keyframes internal-glow-shift {
+            0% { transform: translateX(-15%) translateY(-5%); opacity: 0.5; }
+            100% { transform: translateX(15%) translateY(10%); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- LIQUID GLASS BUTTON COMPONENT -->
+    <div class="scroll-hint-wrapper">
+        <button class="liquid-glass-btn" aria-label="Scroll to next section">
+            <!-- Top edge light refraction -->
+            <div class="glass-highlight"></div>
+            <!-- Slow moving internal organic glow -->
+            <div class="glass-inner-light"></div>
+            <!-- Minimal, quiet arrow hint -->
+            <svg class="arrow-icon" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6"></path>
+            </svg>
+        </button>
+    </div>
+
+</body>
+</html>

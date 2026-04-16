@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Hero Section</title>
+    <style>
+        /* Base reset just for the preview environment */
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #040c07;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========================================================================= -->
+<!-- BEGIN COMPONENT COPY: Copy the HTML, CSS, and JS below into your project  -->
+<!-- ========================================================================= -->
+
+<!-- 1. HTML -->
+<section class="story-hero">
+    <!-- Background layer separate from text to allow independent parallax/zoom -->
+    <div class="story-hero__bg"></div>
+    
+    <!-- Gradient overlay to ensure text readability without compromising the image -->
+    <div class="story-hero__overlay"></div>
+    
+    <!-- Content container -->
+    <div class="story-hero__content">
+        <h1 class="story-hero__title">轻于昨日</h1>
+        <p class="story-hero__subtitle">我们要给未来的世界，留下怎样的重量？</p>
+        <button class="story-hero__button">进入地图</button>
+    </div>
+</section>
+
+<!-- 2. CSS -->
+<style>
+    /* Import elegant Chinese web fonts (Noto Serif SC for a classic, cinematic feel) */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&display=swap');
+
+    .story-hero {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        font-family: 'Noto Serif SC', serif;
+        background-color: #040c07; /* Fallback color updated to soft dark green */
+    }
+
+    .story-hero__bg {
+        position: absolute;
+        top: -2%; 
+        left: -2%; 
+        width: 104%; 
+        height: 104%;
+        
+        /* REPLACE THE URL BELOW WITH YOUR IMAGE ASSET 
+          Example: background-image: url('full'); 
+        */
+        background-image: url('https://images.unsplash.com/photo-1476610286381-a70b5032486d?q=80&w=2000&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        
+        /* Very slow, imperceptible zoom for a cinematic breathing effect */
+        animation: storyHeroBreathe 25s linear infinite alternate;
+        z-index: 1;
+    }
+
+    .story-hero__overlay {
+        position: absolute;
+        inset: 0;
+        /* Vignette + bottom gradient fade to ground the text, infused with soft dark green */
+        background: 
+            radial-gradient(circle at center, transparent 30%, rgba(4, 12, 7, 0.45) 100%),
+            linear-gradient(to top, rgba(4, 12, 7, 0.95) 0%, rgba(4, 12, 7, 0.4) 40%, rgba(4, 12, 7, 0) 100%);
+        z-index: 2;
+    }
+
+    .story-hero__content {
+        position: relative;
+        z-index: 3;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 2rem;
+        /* Push content slightly down to balance visual weight against the bottom gradient */
+        padding-top: 5vh; 
+    }
+
+    .story-hero__title {
+        font-family: 'Noto Serif SC', serif; /* Classic elegant Songti font */
+        font-size: clamp(3.5rem, 7vw, 7rem); 
+        font-weight: 400; 
+        letter-spacing: 0.25em; /* Expanded breathing room (留白) */
+        margin: 0 0 2rem 0;
+        line-height: 1.2;
+        margin-left: 0.25em; /* Offset for center alignment due to letter-spacing */
+        
+        /* iOS-Style Liquid Glass Effect - Thinned out for a more delicate "dew drop" look */
+        color: transparent;
+        background: linear-gradient(
+            180deg, 
+            rgba(255, 255, 255, 0.95) 0%, 
+            rgba(225, 240, 230, 0.2) 45%, 
+            rgba(225, 240, 230, 0.5) 75%,
+            rgba(255, 255, 255, 1) 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        /* Extremely delicate frosty edge */
+        -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.6);
+        /* Soft, ethereal shadow */
+        filter: drop-shadow(0px 8px 20px rgba(4, 12, 7, 0.5)) 
+                drop-shadow(0px 1px 2px rgba(255, 255, 255, 0.4));
+        
+        /* Slower, more poetic reveal */
+        opacity: 0;
+        animation: storyHeroReveal 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        animation-delay: 0.5s;
+    }
+
+    .story-hero__subtitle {
+        font-size: clamp(1rem, 1.2vw, 1.2rem); /* Slightly smaller, more delicate */
+        font-weight: 400; 
+        letter-spacing: 0.25em; /* Wide tracking for a whispering effect */
+        margin: 0 0 5rem 0;
+        margin-left: 0.25em;
+        color: rgba(225, 240, 230, 0.7); /* Softer fade */
+        opacity: 0;
+        animation: storyHeroReveal 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        animation-delay: 1.5s;
+    }
+
+    .story-hero__button {
+        background: transparent;
+        color: rgba(225, 240, 230, 0.75);
+        border: 1px solid rgba(225, 240, 230, 0.15); /* Very faint border */
+        padding: 0.8rem 4rem;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 400;
+        letter-spacing: 0.3em;
+        text-indent: 0.15em; /* Balance visual centering */
+        border-radius: 40px; /* Pill shape for a softer, more organic feel */
+        cursor: pointer;
+        /* Gentle transition for hover */
+        transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        opacity: 0;
+        animation: storyHeroReveal 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        animation-delay: 2.5s;
+    }
+
+    .story-hero__button:hover {
+        background: rgba(225, 240, 230, 0.08);
+        border-color: rgba(225, 240, 230, 0.4);
+        color: #ffffff;
+        letter-spacing: 0.35em; /* Very subtle breathing effect on hover */
+        /* Soft, diffuse glow */
+        box-shadow: 0 0 20px rgba(180, 220, 195, 0.08);
+    }
+
+    /* --- Animations --- */
+    
+    @keyframes storyHeroBreathe {
+        0% { transform: scale(1) translate(0, 0); }
+        100% { transform: scale(1.05) translate(0.5%, 0.5%); }
+    }
+
+    @keyframes storyHeroReveal {
+        0% { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            filter: blur(8px); 
+        }
+        100% { 
+            opacity: 1; 
+            transform: translateY(0); 
+            filter: blur(0); 
+        }
+    }
+</style>
+
+<!-- 3. JS -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const entryButton = document.querySelector('.story-hero__button');
+        const heroSection = document.querySelector('.story-hero');
+
+        if(entryButton && heroSection) {
+            entryButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Trigger a slow, cinematic fade out before leaving the page
+                heroSection.style.transition = 'opacity 2s ease, filter 2s ease';
+                heroSection.style.opacity = '0';
+                heroSection.style.filter = 'blur(10px)';
+
+                // Replace the console.log with your actual routing/navigation logic
+                setTimeout(() => {
+                    console.log('Transition to next chapter...');
+                    // window.location.href = '/next-page';
+                }, 2000);
+            });
+        }
+    });
+</script>
+
+<!-- ========================================================================= -->
+<!-- END COMPONENT COPY                                                        -->
+<!-- ========================================================================= -->
+
+</body>
+</html>

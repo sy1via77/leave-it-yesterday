@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@source "./**/*.{js,ts,jsx,tsx,mdx}";
+
+@font-face {
+  font-family: "CustomMixed";
+  src: url("/fonts/SrcMingItalXb.beta-2%20%E6%BA%90%E6%84%8F%E6%98%8E%E4%BD%93%20%E7%89%B9%E7%B2%97%E5%86%99%E6%84%8F.ttf")
+    format("truetype");
+  unicode-range: U+4E00-9FFF;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CustomMixed";
+  src: url("/fonts/15%20Daizen.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --type-hero-title: clamp(4rem, 9vw, 8rem);
+  --type-hero-subtitle: clamp(1.2rem, 1.9vw, 1.65rem);
+  --type-hero-button: clamp(1.02rem, 1.35vw, 1.22rem);
+  --type-intro-line: clamp(1.2rem, 2.5vw, 1.68rem);
+  --type-intro-button: clamp(1.02rem, 1.4vw, 1.2rem);
+  --type-map-page-title: clamp(3.1rem, 6.6vw, 4.8rem);
+  --type-map-card-title: clamp(1.95rem, 3vw, 2.6rem);
+  --type-map-body: clamp(1.06rem, 1.35vw, 1.26rem);
+  --type-map-secondary: clamp(0.9rem, 1.03vw, 1.02rem);
+  --type-map-label: clamp(0.84rem, 0.92vw, 0.96rem);
+  --type-map-button: clamp(1.02rem, 1.16vw, 1.16rem);
+  --type-map-chip-title: clamp(0.92rem, 1.05vw, 1.05rem);
+  --type-map-chip-body: clamp(1rem, 1.18vw, 1.14rem);
+  --font-map-title: "Noto Serif SC", "Songti SC", STSong, "SimSun", serif;
+  --font-map-content: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    "Source Han Sans SC", sans-serif;
+  --landing-bg: #edf4ee;
+  --landing-text: #263128;
+  --landing-subtext: #5f6c63;
+  --landing-accent: #3b5242;
+  --landing-opening: rgba(239, 248, 241, 0.88);
+  --landing-opening-soft: rgba(233, 245, 236, 0.5);
+  --landing-edge-shade: rgba(183, 208, 190, 0.34);
+  --landing-edge-deep: rgba(153, 182, 162, 0.22);
+  --landing-button-bg: rgba(238, 245, 240, 0.72);
+  --landing-button-border: rgba(59, 82, 66, 0.28);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "CustomMixed", sans-serif;
+  --font-mono: "CustomMixed", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "CustomMixed", system-ui, sans-serif;
+}

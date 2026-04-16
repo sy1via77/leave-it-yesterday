@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轻盈的瞬间 - 项目介绍</title>
+    <style>
+        /* 基础重置与背景 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #faf9f6;
+            background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 0%, rgba(250,249,246,0) 100%);
+            color: #444;
+            /* 字体样式：优先使用宋体 */
+            font-family: "Source Han Serif SC", "STSong", "Songti SC", "SimSun", "Georgia", serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 初始隐藏状态用于入场动画 */
+        .content-container {
+            max-width: 720px;
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 1.8s ease-out, transform 1.8s ease-out;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content-container.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 主标题：进一步调小字号，增加间距感 */
+        .main-title {
+            font-size: clamp(1.1rem, 3.5vw, 1.5rem); 
+            font-weight: 300;
+            color: #292524;
+            letter-spacing: 0.2em;
+            line-height: 1.5;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 内容版块堆叠 */
+        .blocks-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            width: 100%;
+        }
+
+        .block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .block-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5em;
+            color: #a8a29e;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        .block-text {
+            font-size: 0.9rem;
+            color: #57534e;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        /* 强调版块 */
+        .block-emphasized .block-text {
+            font-size: 1rem;
+            color: #444;
+        }
+
+        /* 底部按钮：确保完全居中 */
+        footer {
+            margin-top: 2.5rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .action-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.5s ease;
+            padding: 0;
+        }
+
+        .action-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.6em;
+            color: #78716c;
+            margin-bottom: 0.75rem;
+            transition: color 0.5s ease;
+            white-space: nowrap;
+            display: block;
+            width: 100%;
+        }
+
+        .action-line {
+            width: 1px;
+            height: 36px;
+            background-color: #e7e5e4;
+            transition: height 0.7s ease, background-color 0.7s ease;
+        }
+
+        .action-button:hover .action-label {
+            color: #292524;
+        }
+
+        .action-button:hover .action-line {
+            height: 50px;
+            background-color: #a8a29e;
+        }
+
+        /* 底部装饰指示符 */
+        .scroll-hint {
+            position: fixed;
+            bottom: 1.5rem;
+            opacity: 0.1;
+            animation: pulse 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; transform: translateY(0); }
+            50% { opacity: 0.3; transform: translateY(4px); }
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .block-text br {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="content-container" id="mainContent">
+        <!-- 主标题 -->
+        <section class="main-title">
+            <h1>那些掠过校园的，轻盈的瞬间。</h1>
+        </section>
+
+        <!-- 内容版块 -->
+        <div class="blocks-stack">
+            
+            <article class="block block-emphasized">
+                <h2 class="block-label">理念</h2>
+                <p class="block-text">“轻”，不是做得更多，而是减少不必要的重量</p>
+            </article>
+
+            <article class="block">
+                <h2 class="block-label">收集</h2>
+                <p class="block-text">
+                    在校园的不同点位，完成一次简单的“减法行动”：<br>
+                    少用、少占、少打扰。
+                </p>
+            </article>
+
+            <article class="block">
+                <h2 class="block-label">汇流</h2>
+                <p class="block-text">
+                    完成后留下记录，这些行动会汇聚成一张不断变化的校园“轻量地图”。
+                </p>
+            </article>
+
+            <article class="block">
+                <h2 class="block-label">反馈</h2>
+                <p class="block-text">
+                    每一次完成，都会得到即时反馈，并触发一次随机“掉落”，<br>
+                    让“减少本身”变得可感知。
+                </p>
+            </article>
+
+            <article class="block block-emphasized">
+                <h2 class="block-label">意义</h2>
+                <p class="block-text">让绿色不只是口号，而成为每天可以做到的一点改变</p>
+            </article>
+
+        </div>
+
+        <!-- 底部按钮 -->
+        <footer class="footer">
+            <button class="action-button" onclick="console.log('开始行动')">
+                <span class="action-label">开始减法行动</span>
+                <div class="action-line"></div>
+            </button>
+        </footer>
+    </main>
+
+    <!-- 底部 SVG 指示符 -->
+    <div class="scroll-hint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"/>
+        </svg>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('mainContent').classList.add('is-visible');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
