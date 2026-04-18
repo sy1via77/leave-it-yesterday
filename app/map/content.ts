@@ -36,7 +36,7 @@ export const MAP_POINTS: Point[] = [
     scene: "这里适合放下没有完成的焦虑和对效率的苛责。",
     hint: "今天你最想放下的一点“必须完美”是什么？",
     buttonText: "把这一点先放在书页缝里",
-    position: { top: "62.5%", left: "64.8%" },
+    position: { top: "77.3%", left: "75.6%" },
     drops: [
       {
         title: "Drop：折角纸条",
@@ -54,7 +54,7 @@ export const MAP_POINTS: Point[] = [
     scene: "这里适合放下重复修改、反复确认和“还不够好”的拉扯。",
     hint: "如果只保留最重要的一页，你想留下什么？",
     buttonText: "把反复删改先放下",
-    position: { top: "30.2%", left: "57.4%" },
+    position: { top: "89.3%", left: "67.4%" },
     drops: [
       {
         title: "Drop：轻薄纸屑",
@@ -72,7 +72,7 @@ export const MAP_POINTS: Point[] = [
     scene: "这里适合放下“要立刻变好”的急迫，先让自己被日常接住。",
     hint: "你想把哪一种疲惫，先交给这一餐的温度？",
     buttonText: "把今天的疲惫先放在这里",
-    position: { top: "36.0%", left: "68.8%" },
+    position: { top: "45.6%", left: "76.3%" },
     drops: [
       {
         title: "Drop：一缕热气",
@@ -90,7 +90,7 @@ export const MAP_POINTS: Point[] = [
     scene: "这里适合放下比较和追赶，把速度还给自己的节奏。",
     hint: "哪一种“别人都在前面”的声音，想先静一静？",
     buttonText: "把追赶感先停一会",
-    position: { top: "73.8%", left: "56.2%" },
+    position: { top: "34.7%", left: "43.5%" },
     drops: [
       {
         title: "Drop：经过耳边的风",

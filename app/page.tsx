@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import MapSection from "./map/MapSection";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [introProgress, setIntroProgress] = useState(0);
   const [introInteracted, setIntroInteracted] = useState(false);
   const [introClickRevealCount, setIntroClickRevealCount] = useState(0);
   const introRef = useRef<HTMLElement | null>(null);
-  const mapRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -40,7 +40,7 @@ export default function Home() {
 
   const handleScrollToMap = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
-    mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    router.push("/map");
   };
 
   const handleIntroAdvance = () => {
@@ -125,7 +125,7 @@ export default function Home() {
 
         <div className="storyHero__content">
           <h1 className="storyHero__title">轻于昨日</h1>
-          <p className="storyHero__subtitle">Leave it in yesterday.</p>
+          <p className="storyHero__subtitle">Carry less from yesterday</p>
           <div className="storyHero__actions">
             <button type="button" onClick={handleEnterMap} className="storyHero__button" aria-label="进入轻量地图">
               <svg className="storyHero__arrowIcon" viewBox="0 0 24 24" aria-hidden>
@@ -211,10 +211,6 @@ export default function Home() {
             )}
           </div>
         </div>
-      </section>
-
-      <section ref={mapRef} aria-label="map section">
-        <MapSection />
       </section>
 
       <style jsx>{`
