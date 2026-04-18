@@ -49,6 +49,7 @@ type RewardOutcome = {
   title: string;
   name?: string;
   text: string;
+  redeemCode?: string;
 };
 
 type NodeProofState = {
@@ -67,30 +68,45 @@ const DEFAULT_NODE_PROOF_STATE: NodeProofState = {
   rewardOutcome: null,
 };
 
+const generateCode = () => {
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 8; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
+};
+
 const drawRewardOutcome = (): RewardOutcome => {
   const roll = Math.random();
-  if (roll < 0.07) {
+  if (roll < 0.233) {
+    const redeemCode = `LY-${generateCode()}`;
     return {
       type: "seed-paper",
       title: "今天，世界也回应了你一下",
       name: "项目定制种子纸",
       text: "一张会发芽的纸，它不会停在今天",
+      redeemCode,
     };
   }
-  if (roll < 0.1) {
+  if (roll < 0.333) {
+    const redeemCode = `LY-${generateCode()}`;
     return {
       type: "pin",
       title: "今天，世界也回应了你一下",
       name: "地球和小猫胸针",
       text: "一枚小小的陪伴，会跟着你走一段路",
+      redeemCode,
     };
   }
-  if (roll < 0.15) {
+  if (roll < 0.5) {
+    const redeemCode = `LY-${generateCode()}`;
     return {
       type: "bag",
       title: "今天，世界也回应了你一下",
       name: "项目定制可重复使用购物袋",
       text: "一个可以被反复带走的东西，会陪你很多次往返",
+      redeemCode,
     };
   }
   return {
@@ -115,6 +131,7 @@ export default function MapSection() {
   const [dropVisible, setDropVisible] = useState(false);
   const [nodeProofStates, setNodeProofStates] = useState<Record<string, NodeProofState>>({});
   const [mapContent, setMapContent] = useState<MapContentPayload | null>(null);
+  const [sessionStats, setSessionStats] = useState({ count: 0, total: 0 });
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const pendingUploadNodeIdRef = useRef<string | null>(null);
   const objectUrlsRef = useRef<Set<string>>(new Set());
@@ -152,12 +169,58 @@ export default function MapSection() {
     });
   };
 
+  const getNodeWeight = (pointId: string) => {
+    const fallbackWeightByPointId: Record<string, number> = {
+      print: 5,
+      canteen: 100,
+      library: 10,
+      passage: 50,
+    };
+    const contentKey = POINT_CONTENT_KEY_BY_ID[pointId as keyof typeof POINT_CONTENT_KEY_BY_ID];
+    const rawValue = (contentKey ? mapContent?.[contentKey]?.value : "") ?? "";
+    const matched = rawValue.match(/(\d+(?:\.\d+)?)/);
+    if (matched) {
+      return Number(matched[1]);
+    }
+    return fallbackWeightByPointId[pointId] ?? 0;
+  };
+
+  const recordSessionStats = (weight: number) => {
+    if (typeof window === "undefined") {
+      return;
+    }
+    const count = Number(window.sessionStorage.getItem("count") || 0);
+    const total = Number(window.sessionStorage.getItem("total") || 0);
+    const nextCount = count + 1;
+    const nextTotal = total + weight;
+    window.sessionStorage.setItem("count", String(nextCount));
+    window.sessionStorage.setItem("total", String(nextTotal));
+    setSessionStats({ count: nextCount, total: nextTotal });
+  };
+
+  const clearSessionStats = () => {
+    if (typeof window === "undefined") {
+      return;
+    }
+    window.sessionStorage.removeItem("count");
+    window.sessionStorage.removeItem("total");
+    setSessionStats({ count: 0, total: 0 });
+  };
+
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
       setMapEntered(true);
     });
 
     return () => cancelAnimationFrame(raf);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+    window.sessionStorage.clear();
+    setSessionStats({ count: 0, total: 0 });
   }, []);
 
   useEffect(() => {
@@ -217,6 +280,7 @@ export default function MapSection() {
     if (selectedNodeProof.uploadStatus === "verified" || selectedNodeProof.uploadStatus === "dropped") {
       return;
     }
+    recordSessionStats(getNodeWeight(selectedPoint.id));
 
     updateNodeProofState(selectedPoint.id, (current) => ({
       ...current,
@@ -317,6 +381,9 @@ export default function MapSection() {
   const handleScrollToMapTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+  const totalDisplay = Number.isInteger(sessionStats.total)
+    ? String(sessionStats.total)
+    : sessionStats.total.toFixed(1);
 
   return (
     <>
@@ -551,6 +618,25 @@ export default function MapSection() {
                               <p className="text-[clamp(0.9rem,0.98vw,0.98rem)] text-[#68766f] leading-[1.4]">
                                 {selectedNodeProof.rewardOutcome.text}
                               </p>
+                              {selectedNodeProof.rewardOutcome.redeemCode && (
+                                <div className="mt-2.5 pt-2 border-t border-[#e4ebe4]">
+                                  <p className="text-[clamp(0.82rem,0.9vw,0.9rem)] text-[#7c8a82] leading-[1.35] mb-1">
+                                    兑换码：<span className="text-[#2f3a33] tracking-[0.04em]">{selectedNodeProof.rewardOutcome.redeemCode}</span>
+                                  </p>
+                                  <p className="text-[clamp(0.8rem,0.88vw,0.88rem)] text-[#8a9690] leading-[1.35]">
+                                    （到现场兑换实体奖品）
+                                  </p>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      navigator.clipboard.writeText(selectedNodeProof.rewardOutcome?.redeemCode ?? "")
+                                    }
+                                    className="mt-2 text-[clamp(0.8rem,0.88vw,0.88rem)] text-[#6f7f75] hover:text-[#5f6f65] transition"
+                                  >
+                                    复制兑换码
+                                  </button>
+                                </div>
+                              )}
                             </>
                           ) : (
                             <p className="text-[clamp(1rem,1.1vw,1.08rem)] text-[#55635b] leading-[1.4]">
@@ -603,7 +689,7 @@ export default function MapSection() {
                   className="text-[clamp(1.18rem,1.8vw,1.4rem)] text-[#3f4f44] tracking-[0.02em]"
                   style={{ fontFamily: '"CustomMixed", serif' }}
                 >
-                  1 次
+                  {sessionStats.count} 次
                 </p>
               </article>
 
@@ -618,7 +704,7 @@ export default function MapSection() {
                   className="text-[clamp(1.18rem,1.8vw,1.4rem)] text-[#3f4f44] tracking-[0.02em]"
                   style={{ fontFamily: '"CustomMixed", serif' }}
                 >
-                  12 g
+                  {totalDisplay} g
                 </p>
               </article>
             </div>
@@ -639,12 +725,14 @@ export default function MapSection() {
               再去走走
             </button>
 
-            <p
+            <button
+              type="button"
+              onClick={clearSessionStats}
               className="mt-4 text-[clamp(0.88rem,1vw,0.95rem)] text-[#809084]"
               style={{ fontFamily: '"CustomMixed", serif' }}
             >
               今天先这样
-            </p>
+            </button>
           </section>
         </div>
       </section>
